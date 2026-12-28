@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member Dashboard — CoopFund Cooperative Society</title><meta name="description" content="Your CoopFund savings, shares, loan and applications.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2314532d'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffd98a' font-family='Georgia'>C</text></svg>"></head>
+<body>
+<div class="topbar"><div class="wrap"><span>🌾 Member-owned since 2010 · 1,84,000+ members in 8 districts</span><span>Helpline <a href="tel:+8809612400500">09612-400500</a> · Sun–Thu 9 AM–5 PM</span></div></div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">🌱</span>CoopFund</a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="savings.html">Savings</a><a href="loans.html">Loans</a><a href="groups.html">Samiti Groups</a><a href="branches.html">Branches</a><a href="stories.html">Member Stories</a><a href="about.html">About</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle dark theme">🌙</button><span id="accountSlot"></span><button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Member dashboard</p><h1 id="dashName">Your account</h1><p class="lead" id="dashMeta"></p></div></section>
+<section class="block" style="padding-top:10px"><div class="wrap">
+<div class="dash-grid">
+<div class="balance"><span>Savings balance</span><div class="amt" id="balSavings">৳0</div><span>Weekly Samiti Savings · 7.50% profit</span></div>
+<div class="balance"><span>Share capital you own</span><div class="amt" id="balShares">৳0</div><span>Dividend last year: <b id="balDividend">৳0</b></span></div>
+<div class="panel" style="margin:0" id="loanBox"></div></div>
+<div class="grid3">
+<form class="panel" id="depositForm"><h3>Deposit savings</h3>
+<div class="field"><label for="depAmt">Amount (৳)</label><input type="number" id="depAmt" min="50" placeholder="500" required></div>
+<div class="field"><label for="depMethod">Method</label><select id="depMethod"><option>bKash</option><option>Nagad</option><option>Branch cash</option><option>Group meeting</option></select></div>
+<button class="btn" type="submit">Deposit</button></form>
+<form class="panel" id="withdrawForm"><h3>Withdraw savings</h3>
+<div class="field"><label for="wdAmt">Amount (৳)</label><input type="number" id="wdAmt" min="100" placeholder="1000" required></div>
+<div class="field"><label for="wdMethod">Send to</label><select id="wdMethod"><option>bKash</option><option>Nagad</option><option>Branch cash</option></select></div>
+<button class="btn alt" type="submit">Withdraw</button></form>
+<form class="panel" id="shareForm"><h3>Buy shares</h3><p class="meta">Each share is ৳1,000, paid from your savings. More shares, more dividend — still one vote.</p>
+<div class="field"><label for="shareCount">Number of shares</label><input type="number" id="shareCount" min="1" value="1" required></div>
+<button class="btn terra" type="submit">Buy shares</button></form></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h3>Recent transactions</h3><button class="btn small alt" id="csvBtn">Download statement (CSV)</button></div>
+<div style="overflow:auto"><table class="data"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Savings balance</th></tr></thead><tbody id="txTable"></tbody></table></div></div>
+<div class="panel"><h3>Loan applications</h3><div style="overflow:auto"><table class="data"><thead><tr><th>Reference</th><th>Loan</th><th>Amount</th><th>Applied</th><th>Status</th><th></th></tr></thead><tbody id="appList"></tbody></table></div>
+<p><a class="btn small" href="loans.html">Apply for a loan</a></p></div>
+<div class="grid3" style="grid-template-columns:1fr 1fr">
+<div class="panel"><h3>Your savings accounts</h3><table class="data"><thead><tr><th>Product</th><th>Amount</th><th>Rhythm</th><th>Opened</th></tr></thead><tbody id="saveList"></tbody></table>
+<p><a class="btn small alt" href="savings.html">Open another account</a></p></div>
+<div class="panel"><h3>Groups &amp; training</h3><table class="data"><tbody id="groupList"></tbody></table>
+<p><a class="btn small alt" href="groups.html">Find a group</a> <a class="btn small alt" href="stories.html#trainingSection">Book training</a></p></div></div>
+<div class="panel"><h3>Notifications</h3><div id="notifList"></div></div>
+<form class="panel" id="profileForm"><h3>Profile</h3><div class="grid3">
+<div class="field"><label for="profileName">Full name</label><input id="profileName" required></div>
+<div class="field"><label for="profilePhone">Mobile number</label><input id="profilePhone" required></div>
+<div class="field"><label for="profileDistrict">District</label><select id="profileDistrict"><option>Narail</option><option>Khulna</option><option>Jashore</option><option>Barishal</option><option>Rangpur</option><option>Bogura</option><option>Cumilla</option><option>Sylhet</option></select></div></div>
+<button class="btn" type="submit">Save profile</button> <button class="btn alt" type="button" id="logoutBtn">Log out</button></form>
+</div></section></main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>🌱 CoopFund</h3><p>CoopFund Cooperative Society Ltd. — a member-owned savings and credit cooperative helping rural families save weekly, borrow fairly and own a share of their own institution.</p><p>Head Office: CoopFund Bhaban, Rupganj Bazar Road, Narail Sadar<br>Registration: Coop. Reg. No. 04/Narail/2010</p></div>
+<div><h3>Save &amp; borrow</h3><a href="savings.html">Savings products</a><a href="loans.html">Loan products</a><a href="loans.html#calculator">Instalment calculator</a><a href="join.html">Become a member</a></div>
+<div><h3>Community</h3><a href="groups.html">Samiti groups</a><a href="branches.html">Our branches</a><a href="stories.html">Member stories</a><a href="stories.html#training">Free training</a></div>
+<div><h3>Help</h3><a href="about.html">About &amp; governance</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Member dashboard</a></div>
+</div>
+<div class="copy"><span>© <span id="year">2026</span> CoopFund Cooperative Society Ltd. Owned by its members.</span><span>One member · one vote · one shared future</span></div>
+</div></footer>
+<script src="app.js"></script></body></html>

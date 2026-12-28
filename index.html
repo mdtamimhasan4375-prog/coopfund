@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — CoopFund Cooperative Society</title><meta name="description" content="CoopFund — member-owned microfinance cooperative in Bangladesh. Weekly savings, fair loans, samiti groups.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2314532d'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffd98a' font-family='Georgia'>C</text></svg>"></head>
+<body>
+<div class="topbar"><div class="wrap"><span>🌾 Member-owned since 2010 · 1,84,000+ members in 8 districts</span><span>Helpline <a href="tel:+8809612400500">09612-400500</a> · Sun–Thu 9 AM–5 PM</span></div></div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">🌱</span>CoopFund</a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="savings.html">Savings</a><a href="loans.html">Loans</a><a href="groups.html">Samiti Groups</a><a href="branches.html">Branches</a><a href="stories.html">Member Stories</a><a href="about.html">About</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle dark theme">🌙</button><span id="accountSlot"></span><button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">Member-owned cooperative · Est. 2010</p>
+<h1>Save together.<br>Borrow fairly.<br><span style="color:var(--terra)">Own the bank.</span></h1>
+<p class="lead">CoopFund is a savings and credit cooperative owned by 1,84,000+ rural members across 8 districts. Save from ৳100 a week in your village samiti, borrow without land papers, and receive a dividend on the shares you own.</p>
+<p><a class="btn terra" href="join.html">Become a member</a> <a class="btn alt" href="loans.html">Explore loans</a></p>
+<ul class="checks"><li>No land papers for loans up to ৳1,00,000</li><li>12% dividend paid to shareholders last year</li><li>Women are 78% of our members — and most group leaders</li></ul></div>
+<div><div class="hero-img"><img src="images/hero-rice.jpg" alt="Green terraced rice fields in morning light"></div>
+<div class="hero-card"><b>Next group meetings</b><p class="meta" style="margin:4px 0">Shapla Mohila Samiti, Narail — Saturday 9:00 AM<br>Teesta Savings Samiti, Rangpur — Monday 8:00 AM</p><a href="groups.html" style="color:var(--terra);font-weight:700">Find your samiti group →</a></div></div>
+</div></section>
+<div class="wrap"><div class="stats">
+<div class="stat"><b>1,84,000+</b><span>member-owners</span></div>
+<div class="stat"><b>৳412 crore</b><span>member savings &amp; shares</span></div>
+<div class="stat"><b>98.6%</b><span>loan repayment rate</span></div>
+<div class="stat"><b>12 branches</b><span>across 8 districts</span></div></div></div>
+<section class="block"><div class="wrap">
+<div class="calc" id="calculator">
+<h2>Plan it before you borrow or save</h2>
+<p style="color:#cfe3d2">Honest numbers, no hidden charges. Service charge is calculated on the declining balance — you never pay charge on money you have already repaid.</p>
+<div class="tabs"><button class="tab active" id="tabLoan" type="button">Loan instalment</button><button class="tab" id="tabSave" type="button">Savings growth</button></div>
+<div class="calc-grid" id="calcLoan"><div>
+<label for="cAmt">Loan amount · <span id="cAmtVal"></span></label><input type="range" id="cAmt" min="10000" max="500000" step="5000" value="60000">
+<label for="cWeeks">Repayment period · <span id="cWeeksVal"></span></label><input type="range" id="cWeeks" min="12" max="104" step="1" value="46">
+<label for="cRate">Loan type</label><select id="cRate"><option value="24">General Microloan — 24%</option><option value="18">Agriculture Loan — 18%</option><option value="21">Women Enterprise — 21%</option><option value="12">Emergency Loan — 12%</option><option value="10">Seasonal Monga — 10%</option></select>
+</div><div class="calc-out" id="cLoanOut"></div></div>
+<div class="calc-grid" id="calcSave" style="display:none"><div>
+<label for="sAmt">Monthly deposit · <span id="sAmtVal"></span></label><input type="range" id="sAmt" min="200" max="20000" step="100" value="1000">
+<label for="sYears">For how long · <span id="sYearsVal"></span></label><input type="range" id="sYears" min="1" max="10" step="1" value="5">
+<label for="sRate">Savings product</label><select id="sRate"><option value="9">Monthly DPS — 9.00%</option><option value="9.5">Women's Enterprise Savings — 9.50%</option><option value="7.5">Weekly Samiti Savings — 7.50%</option><option value="10.5">Fixed Deposit — 10.50%</option></select>
+</div><div class="calc-out" id="cSaveOut"></div></div>
+</div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Savings</p><h2>Small weekly savings, serious growth</h2></div><a class="btn alt" href="savings.html">All savings products</a></div>
+<div class="grid" id="homeSavings"></div></div></section>
+<section class="block" style="background:var(--surface)"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Loans</p><h2>Credit that fits village life</h2></div><a class="btn alt" href="loans.html">All loan products</a></div>
+<div class="grid" id="homeLoans"></div></div></section>
+<section class="block"><div class="wrap split">
+<img class="rounded" src="images/basket-makers.jpg" alt="Women weaving baskets together in a village courtyard">
+<div><p class="eyebrow">How CoopFund works</p><h2>Your neighbours are the guarantee</h2>
+<p class="lead">Members form a samiti of 20–30 neighbours who meet weekly, save together and recommend each other's loans. That trust — not land papers — is our collateral.</p>
+<div class="steps" style="grid-template-columns:1fr 1fr">
+<div class="step"><h3>Join a samiti</h3><p class="meta">Visit a weekly meeting near your home and open membership with ৳1,000 in shares.</p></div>
+<div class="step"><h3>Save weekly</h3><p class="meta">From ৳100 a week. Watch profit and dividends grow in your passbook.</p></div>
+<div class="step"><h3>Borrow &amp; build</h3><p class="meta">After 6 months of saving, apply for a loan your group recommends.</p></div>
+<div class="step"><h3>Own &amp; vote</h3><p class="meta">Shareholders elect the board and share the yearly surplus.</p></div></div>
+<p style="margin-top:18px"><a class="btn" href="join.html">Start membership</a></p></div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Samiti groups</p><h2>Groups meeting near you</h2></div><a class="btn alt" href="groups.html">All 18 groups</a></div>
+<div class="grid" id="homeGroups"></div></div></section>
+<section class="block" style="background:var(--surface)"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Member stories</p><h2>Built taka by taka</h2></div><a class="btn alt" href="stories.html">More stories &amp; training</a></div>
+<div class="grid" id="homeStories"></div>
+<div class="quote" style="margin-top:28px"><p>“A cooperative is not charity and not a moneylender. It is neighbours deciding that their savings will work for their own village first.”</p><div class="person"><img src="images/portrait-woman.jpg" alt=""><div><b>Shahina Rahman</b><br><span class="meta">Chairperson, CoopFund Board of Directors</span></div></div></div>
+</div></section>
+<section class="block"><div class="wrap split">
+<div><p class="eyebrow">Visit us</p><h2>12 branches, one promise</h2>
+<p class="lead">Every branch publishes its rates on the wall, holds open member meetings quarterly, and is audited yearly by an external firm. Come in for tea and the full rate chart — no obligation.</p>
+<p><a class="btn" href="branches.html">Find your branch</a> <a class="btn alt" href="faq.html">Read the FAQ</a></p></div>
+<img class="rounded" src="images/meeting.jpg" alt="Cooperative members planning together around a table">
+</div></section>
+
+<div class="modal-bg" id="detailModal"><div class="modal"><button class="icon-btn close" data-close aria-label="Close">✕</button><div id="detailBody"></div></div></div>
+<div class="modal-bg" id="savingsModal"><div class="modal"><button class="icon-btn close" data-close aria-label="Close">✕</button>
+<h3 id="savingsFormTitle">Open savings account</h3><p class="meta" id="savingsHint"></p>
+<form id="savingsForm"><input type="hidden" id="savingsId">
+<div class="field"><label for="savingsAmount">Opening amount (৳)</label><input type="number" id="savingsAmount" required></div>
+<div class="field"><label for="savingsFreq">Deposit rhythm</label><select id="savingsFreq"><option>Weekly</option><option>Monthly</option><option>One-time</option></select></div>
+<p class="error" id="savingsErr"></p><button class="btn" type="submit">Open account</button></form></div></div>
+<div class="modal-bg" id="loanModal"><div class="modal"><button class="icon-btn close" data-close aria-label="Close">✕</button>
+<h3 id="loanFormTitle">Apply for a loan</h3><p class="meta" id="loanHint"></p>
+<form id="loanForm"><input type="hidden" id="loanId">
+<div class="field"><label for="loanAmount">Loan amount (৳)</label><input type="number" id="loanAmount" min="5000" required></div>
+<div class="field"><label for="loanWeeks">Repayment period</label><select id="loanWeeks"><option value="26">26 weeks (6 months)</option><option value="46" selected>46 weeks (about 11 months)</option><option value="52">52 weeks (1 year)</option><option value="104">104 weeks (2 years)</option></select></div>
+<div class="field"><label for="loanPurpose">What is the loan for?</label><input id="loanPurpose" placeholder="e.g. Buy a milch cow and feed for 3 months"></div>
+<div class="notice" id="loanPreview"></div><p class="error" id="loanErr"></p>
+<button class="btn terra" type="submit">Submit application</button>
+<p class="meta">Your samiti group reviews the application at the next weekly meeting; the branch confirms within 7 days.</p></form></div></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>🌱 CoopFund</h3><p>CoopFund Cooperative Society Ltd. — a member-owned savings and credit cooperative helping rural families save weekly, borrow fairly and own a share of their own institution.</p><p>Head Office: CoopFund Bhaban, Rupganj Bazar Road, Narail Sadar<br>Registration: Coop. Reg. No. 04/Narail/2010</p></div>
+<div><h3>Save &amp; borrow</h3><a href="savings.html">Savings products</a><a href="loans.html">Loan products</a><a href="loans.html#calculator">Instalment calculator</a><a href="join.html">Become a member</a></div>
+<div><h3>Community</h3><a href="groups.html">Samiti groups</a><a href="branches.html">Our branches</a><a href="stories.html">Member stories</a><a href="stories.html#training">Free training</a></div>
+<div><h3>Help</h3><a href="about.html">About &amp; governance</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Member dashboard</a></div>
+</div>
+<div class="copy"><span>© <span id="year">2026</span> CoopFund Cooperative Society Ltd. Owned by its members.</span><span>One member · one vote · one shared future</span></div>
+</div></footer>
+<script src="app.js"></script></body></html>

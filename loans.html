@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loans — CoopFund Cooperative Society</title><meta name="description" content="CoopFund loans — microloan, agriculture, livestock, women enterprise and more, with instalment calculator.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2314532d'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffd98a' font-family='Georgia'>C</text></svg>"></head>
+<body>
+<div class="topbar"><div class="wrap"><span>🌾 Member-owned since 2010 · 1,84,000+ members in 8 districts</span><span>Helpline <a href="tel:+8809612400500">09612-400500</a> · Sun–Thu 9 AM–5 PM</span></div></div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">🌱</span>CoopFund</a>
+<nav id="mainNav"><a href="index.html">Home</a><a href="savings.html">Savings</a><a href="loans.html">Loans</a><a href="groups.html">Samiti Groups</a><a href="branches.html">Branches</a><a href="stories.html">Member Stories</a><a href="about.html">About</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle dark theme">🌙</button><span id="accountSlot"></span><button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Loan products</p><h1>Fair credit, repaid in weekly steps</h1>
+<p class="lead">Service charge is always on the declining balance and printed on your repayment card before you sign. No hidden fees, no land papers up to ৳1,00,000, no penalty for early repayment.</p></div></section>
+<section class="block"><div class="wrap">
+<div class="calc" id="calculator">
+<h2>Plan it before you borrow or save</h2>
+<p style="color:#cfe3d2">Honest numbers, no hidden charges. Service charge is calculated on the declining balance — you never pay charge on money you have already repaid.</p>
+<div class="tabs"><button class="tab active" id="tabLoan" type="button">Loan instalment</button><button class="tab" id="tabSave" type="button">Savings growth</button></div>
+<div class="calc-grid" id="calcLoan"><div>
+<label for="cAmt">Loan amount · <span id="cAmtVal"></span></label><input type="range" id="cAmt" min="10000" max="500000" step="5000" value="60000">
+<label for="cWeeks">Repayment period · <span id="cWeeksVal"></span></label><input type="range" id="cWeeks" min="12" max="104" step="1" value="46">
+<label for="cRate">Loan type</label><select id="cRate"><option value="24">General Microloan — 24%</option><option value="18">Agriculture Loan — 18%</option><option value="21">Women Enterprise — 21%</option><option value="12">Emergency Loan — 12%</option><option value="10">Seasonal Monga — 10%</option></select>
+</div><div class="calc-out" id="cLoanOut"></div></div>
+<div class="calc-grid" id="calcSave" style="display:none"><div>
+<label for="sAmt">Monthly deposit · <span id="sAmtVal"></span></label><input type="range" id="sAmt" min="200" max="20000" step="100" value="1000">
+<label for="sYears">For how long · <span id="sYearsVal"></span></label><input type="range" id="sYears" min="1" max="10" step="1" value="5">
+<label for="sRate">Savings product</label><select id="sRate"><option value="9">Monthly DPS — 9.00%</option><option value="9.5">Women's Enterprise Savings — 9.50%</option><option value="7.5">Weekly Samiti Savings — 7.50%</option><option value="10.5">Fixed Deposit — 10.50%</option></select>
+</div><div class="calc-out" id="cSaveOut"></div></div>
+</div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap">
+<h2>Check your eligibility in 30 seconds</h2>
+<form id="eligForm" class="panel"><div class="grid3">
+<div class="field"><label for="eligMonths">Months you have saved with CoopFund</label><input type="number" id="eligMonths" min="0" value="8" required></div>
+<div class="field"><label for="eligSave">Weekly savings (৳)</label><input type="number" id="eligSave" min="0" value="500" required></div>
+<div class="field"><label for="eligGroup">Are you in a samiti group?</label><select id="eligGroup"><option value="yes">Yes</option><option value="no">Not yet</option></select></div>
+<div class="field"><label for="eligRecord">Previous loan record</label><select id="eligRecord"><option value="clean">Repaid on time / first loan</option><option value="late">Some late instalments</option></select></div>
+</div><button class="btn terra" type="submit">Check eligibility</button><div id="eligResult"></div></form>
+<div class="toolbar" style="margin-top:34px"><input type="search" id="q" placeholder="Search loans — cow, solar, shop, education…" aria-label="Search loans">
+<select id="cat" aria-label="Category"><option>All</option><option>General</option><option>Agriculture</option><option>Enterprise</option><option>Housing</option><option>Education</option></select>
+<select id="sort" aria-label="Sort"><option value="">Sort: featured</option><option value="max">Largest amount</option><option value="rate">Lowest service charge</option></select></div>
+<p class="meta" id="count"></p><div class="grid" id="list"></div>
+</div></section>
+<div class="modal-bg" id="detailModal"><div class="modal"><button class="icon-btn close" data-close aria-label="Close">✕</button><div id="detailBody"></div></div></div>
+<div class="modal-bg" id="savingsModal"><div class="modal"><button class="icon-btn close" data-close aria-label="Close">✕</button>
+<h3 id="savingsFormTitle">Open savings account</h3><p class="meta" id="savingsHint"></p>
+<form id="savingsForm"><input type="hidden" id="savingsId">
+<div class="field"><label for="savingsAmount">Opening amount (৳)</label><input type="number" id="savingsAmount" required></div>
+<div class="field"><label for="savingsFreq">Deposit rhythm</label><select id="savingsFreq"><option>Weekly</option><option>Monthly</option><option>One-time</option></select></div>
+<p class="error" id="savingsErr"></p><button class="btn" type="submit">Open account</button></form></div></div>
+<div class="modal-bg" id="loanModal"><div class="modal"><button class="icon-btn close" data-close aria-label="Close">✕</button>
+<h3 id="loanFormTitle">Apply for a loan</h3><p class="meta" id="loanHint"></p>
+<form id="loanForm"><input type="hidden" id="loanId">
+<div class="field"><label for="loanAmount">Loan amount (৳)</label><input type="number" id="loanAmount" min="5000" required></div>
+<div class="field"><label for="loanWeeks">Repayment period</label><select id="loanWeeks"><option value="26">26 weeks (6 months)</option><option value="46" selected>46 weeks (about 11 months)</option><option value="52">52 weeks (1 year)</option><option value="104">104 weeks (2 years)</option></select></div>
+<div class="field"><label for="loanPurpose">What is the loan for?</label><input id="loanPurpose" placeholder="e.g. Buy a milch cow and feed for 3 months"></div>
+<div class="notice" id="loanPreview"></div><p class="error" id="loanErr"></p>
+<button class="btn terra" type="submit">Submit application</button>
+<p class="meta">Your samiti group reviews the application at the next weekly meeting; the branch confirms within 7 days.</p></form></div></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>🌱 CoopFund</h3><p>CoopFund Cooperative Society Ltd. — a member-owned savings and credit cooperative helping rural families save weekly, borrow fairly and own a share of their own institution.</p><p>Head Office: CoopFund Bhaban, Rupganj Bazar Road, Narail Sadar<br>Registration: Coop. Reg. No. 04/Narail/2010</p></div>
+<div><h3>Save &amp; borrow</h3><a href="savings.html">Savings products</a><a href="loans.html">Loan products</a><a href="loans.html#calculator">Instalment calculator</a><a href="join.html">Become a member</a></div>
+<div><h3>Community</h3><a href="groups.html">Samiti groups</a><a href="branches.html">Our branches</a><a href="stories.html">Member stories</a><a href="stories.html#training">Free training</a></div>
+<div><h3>Help</h3><a href="about.html">About &amp; governance</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Member dashboard</a></div>
+</div>
+<div class="copy"><span>© <span id="year">2026</span> CoopFund Cooperative Society Ltd. Owned by its members.</span><span>One member · one vote · one shared future</span></div>
+</div></footer>
+<script src="app.js"></script></body></html>
